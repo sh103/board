@@ -1,0 +1,55 @@
+/* ───────── 디자인 토큰 (DESIGN.md 와 같은 이름·값) ───────── */
+:root {
+  /* 1. 색 */
+  --paper: #fbf6ec;
+  --paper-line: #efe4cf;
+  --surface: #ffffff;
+  --ink: #3b2f2a;
+  --ink-soft: #8a7a6e;
+  --accent: #e07a5f;
+  --accent-dark: #c4623f;
+  --note-1: #fff1b8;
+  --note-2: #ffdccb;
+  --note-3: #dcefd8;
+  --tape: rgba(255, 255, 255, 0.55);
+  --danger: #b5483a;
+
+  /* 2. 글꼴 (--font-hand, --font-body 는 layout.js 가 채움) */
+
+  /* 3. 글자 크기 */
+  --text-title: 52px;
+  --text-note: 24px;
+  --text-label: 22px;
+  --text-name: 20px;
+  --text-small: 13px;
+
+  /* 4. 간격 · 모양 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --radius: 6px;
+  --radius-pill: 999px;
+  --shadow: 0 2px 0 rgba(59, 47, 42, 0.06), 0 8px 18px rgba(59, 47, 42, 0.1);
+  --page-width: 760px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --text-title: 38px;
+  }
+}
+
+/* ───────── 기본 ───────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  /* 줄 노트 바탕 */
+  background: repeating-linear-gradient(var(--paper) 0 31px, var(--paper-line) 31px 32px);
+}
