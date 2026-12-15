@@ -19,9 +19,12 @@ export default function PostForm({ onSaved }) {
     e.preventDefault();
     if (saving) return; // 3-4: 두 번 눌림 막기
 
-    // 3-1: 비었거나 공백뿐이면 보내지 않는다
+    // 3-1: 비었거나 공백뿐이면 보내지 않고, 알림 창을 띄운 뒤 빈 칸으로 커서를 옮긴다
     if (!name.trim() || !message.trim()) {
-      setNotice("이름과 한마디를 모두 적어 주세요");
+      const text = "이름과 한마디를 모두 적어 주세요";
+      setNotice(text);
+      window.alert(`${text}.\n빈칸을 채워서 다시 입력해 주세요.`);
+      document.getElementById(name.trim() ? "message" : "name")?.focus();
       return;
     }
 
