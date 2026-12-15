@@ -1,0 +1,13 @@
+# 열쇠 파일 — 절대 올리지 않기
+.env*.local
+.env
+
+# 설치·빌드 결과물
+node_modules
+.next
+out
+
+# 기타
+.DS_Store
+*.log
+.vercel

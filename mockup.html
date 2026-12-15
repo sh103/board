@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리반 한마디 보드 — 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 색 */
+    --paper: #FBF6EC;        /* 바탕 종이 */
+    --paper-line: #EFE4CF;   /* 종이 줄 */
+    --ink: #3B2F2A;          /* 글씨 */
+    --ink-soft: #8A7A6E;     /* 흐린 글씨(시각) */
+    --accent: #E07A5F;       /* 버튼·포인트 (살구) */
+    --accent-dark: #C4623F;
+    --note-1: #FFF1B8;       /* 메모지 노랑 */
+    --note-2: #FFDCCB;       /* 메모지 분홍 */
+    --note-3: #DCEFD8;       /* 메모지 연두 */
+    --tape: rgba(255, 255, 255, .55);
+    /* 글꼴 */
+    --font-hand: 'Gaegu', cursive;
+    --font-body: 'Gowun Dodum', sans-serif;
+    /* 간격·모양 */
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 40px;
+    --radius: 6px;
+    --shadow: 0 2px 0 rgba(59,47,42,.06), 0 8px 18px rgba(59,47,42,.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--font-body);
+    background:
+      repeating-linear-gradient(var(--paper) 0 31px, var(--paper-line) 31px 32px);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-2); }
+
+  header { text-align: center; margin-bottom: var(--space-4); }
+  h1 { font-family: var(--font-hand); font-weight: 700; font-size: 52px; margin: 0; letter-spacing: -1px; }
+  h1 .heart { color: var(--accent); }
+  header p { font-family: var(--font-hand); font-size: 22px; color: var(--ink-soft); margin: var(--space-1) 0 0; }
+
+  form {
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: var(--space-3); margin-bottom: var(--space-4);
+    border: 2px dashed var(--paper-line);
+  }
+  label { display: block; font-family: var(--font-hand); font-size: 22px; margin-bottom: 4px; }
+  input, textarea {
+    width: 100%; font-family: var(--font-hand); font-size: 22px; color: var(--ink);
+    background: var(--paper); border: none; border-bottom: 2px solid var(--paper-line);
+    border-radius: var(--radius) var(--radius) 0 0; padding: 10px 12px; margin-bottom: var(--space-2);
+    outline: none; resize: vertical;
+  }
+  input:focus, textarea:focus { border-bottom-color: var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .count { font-size: 14px; color: var(--ink-soft); }
+  button {
+    font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: #fff;
+    background: var(--accent); border: none; border-radius: 999px; padding: 8px 28px;
+    cursor: pointer; box-shadow: 0 3px 0 var(--accent-dark); transition: transform .1s;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-dark); }
+
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+  .note {
+    position: relative; padding: var(--space-3) var(--space-2) var(--space-2);
+    box-shadow: var(--shadow); border-radius: 2px; min-height: 170px;
+    display: flex; flex-direction: column;
+  }
+  .note::before { /* 테이프 */
+    content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 22px;
+    transform: translateX(-50%) rotate(-3deg); background: var(--tape);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+  .note:nth-child(3n+1) { background: var(--note-1); transform: rotate(-1.5deg); }
+  .note:nth-child(3n+2) { background: var(--note-2); transform: rotate(1.2deg); }
+  .note:nth-child(3n+3) { background: var(--note-3); transform: rotate(-.6deg); }
+  .msg { font-family: var(--font-hand); font-size: 24px; line-height: 1.35; flex: 1; margin: 0 0 var(--space-2); word-break: keep-all; }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; }
+  .name { font-family: var(--font-hand); font-weight: 700; font-size: 20px; }
+  .name::before { content: "— "; }
+  .time { font-size: 13px; color: var(--ink-soft); }
+
+  .badge { position: fixed; top: 12px; right: 12px; background: var(--ink); color: var(--paper);
+    font-size: 12px; padding: 4px 10px; border-radius: 999px; opacity: .7; }
+</style>
+</head>
+<body>
+  <span class="badge">시안 · 가짜 데이터</span>
+  <div class="wrap">
+    <header>
+      <h1>우리반 한마디 보드 <span class="heart">♥</span></h1>
+      <p>오늘 하고 싶은 말, 한마디 남겨 주세요</p>
+    </header>
+
+    <form onsubmit="event.preventDefault()">
+      <label for="name">이름</label>
+      <input id="name" maxlength="20" placeholder="예) 민지">
+      <label for="msg">한마디</label>
+      <textarea id="msg" rows="3" maxlength="200" placeholder="따뜻한 한마디를 적어 주세요"></textarea>
+      <div class="row">
+        <span class="count">0 / 200</span>
+        <button type="submit">남기기</button>
+      </div>
+    </form>
+
+    <section class="board">
+      <article class="note">
+        <p class="msg">오늘 발표 다들 너무 잘했어! 고생 많았어요 🌷</p>
+        <div class="meta"><span class="name">민지</span><span class="time">12월 15일 오후 3:20</span></div>
+      </article>
+      <article class="note">
+        <p class="msg">내일 간식은 제가 쏩니다. 기대하세요~</p>
+        <div class="meta"><span class="name">준호</span><span class="time">12월 15일 오후 1:05</span></div>
+      </article>
+      <article class="note">
+        <p class="msg">감기 조심하세요. 따뜻한 물 많이 마시기!</p>
+        <div class="meta"><span class="name">서연</span><span class="time">12월 15일 오전 9:42</span></div>
+      </article>
+    </section>
+  </div>
+<script>
+  const msg = document.getElementById('msg'), count = document.querySelector('.count');
+  msg.addEventListener('input', () => count.textContent = `${msg.value.length} / 200`);
+</script>
+</body>
+</html>
