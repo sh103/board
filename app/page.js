@@ -1,3 +1,4 @@
+import PostForm from "@/components/PostForm";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -9,6 +10,8 @@ export default function Home() {
         </h1>
         <p className={styles.lead}>오늘 하고 싶은 말, 한마디 남겨 주세요</p>
       </header>
+
+      <PostForm />
     </div>
   );
 }
