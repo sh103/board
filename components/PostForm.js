@@ -28,6 +28,12 @@ export default function PostForm({ onSaved }) {
       return;
     }
 
+    // 3-5: 글자 수를 넘으면 보내지 않는다 (입력칸 제한을 우회한 경우까지 한 번 더)
+    if (name.trim().length > NAME_MAX || message.trim().length > MESSAGE_MAX) {
+      setNotice(`이름은 ${NAME_MAX}자, 한마디는 ${MESSAGE_MAX}자까지 쓸 수 있어요`);
+      return;
+    }
+
     setNotice("");
     setSaving(true);
     try {

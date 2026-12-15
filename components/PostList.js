@@ -14,7 +14,8 @@ export default function PostList({ posts }) {
     <section className={styles.board}>
       {sorted.map((post) => (
         <article key={post.id} className={styles.note}>
-          <p className={styles.message}>{post.message}</p>
+          {/* 3-5: 빈 줄이 여러 개 이어지면 한 줄만 남겨 보여 준다 (저장된 글은 그대로) */}
+          <p className={styles.message}>{post.message.replace(/\n{3,}/g, "\n\n")}</p>
           <div className={styles.meta}>
             <span className={styles.name}>{post.name}</span>
             <time className={styles.time} dateTime={post.created_at}>

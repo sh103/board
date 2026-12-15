@@ -65,11 +65,12 @@
   font-family: var(--font-hand);
   font-weight: 700;
   font-size: var(--text-name);
-  white-space: nowrap; /* "— 이름" 이 갈라지지 않게 */
+  min-width: 0;
+  overflow-wrap: anywhere; /* 띄어쓰기 없는 긴 이름도 카드 안에서 줄바꿈 */
 }
 
 .name::before {
-  content: "— ";
+  content: "—\00a0"; /* 붙은 빈칸: "—" 와 이름 첫 글자가 갈라지지 않게 */
 }
 
 .time {
