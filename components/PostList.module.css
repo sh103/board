@@ -75,3 +75,13 @@
   color: var(--ink-soft);
   white-space: nowrap;
 }
+
+/* 빈 목록 안내 */
+.empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: var(--text-note);
+  color: var(--ink-soft);
+}
