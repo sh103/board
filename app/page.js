@@ -1,4 +1,6 @@
 import PostForm from "@/components/PostForm";
+import PostList from "@/components/PostList";
+import { fakePosts } from "@/lib/fakePosts";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -12,6 +14,7 @@ export default function Home() {
       </header>
 
       <PostForm />
+      <PostList posts={fakePosts} />
     </div>
   );
 }
