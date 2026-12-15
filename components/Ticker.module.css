@@ -1,0 +1,58 @@
+/* 흐르는 띠 (DESIGN.md 7장) */
+.ticker {
+  position: relative;
+  margin-bottom: var(--space-4);
+  padding: 12px 0;
+  overflow: hidden;
+  background: var(--ink-dark);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+  transform: rotate(-1deg);
+  animation: rise 0.7s var(--ease) 0.6s both;
+  /* 양 끝이 스르르 사라지게 */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: flow var(--dur) linear infinite;
+}
+
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 14px;
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--paper);
+}
+
+.who {
+  font-weight: 700;
+  color: var(--note-1);
+}
+
+.sep {
+  margin-left: 6px;
+  color: var(--accent);
+}
+
+@keyframes flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1deg);
+  }
+}

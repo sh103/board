@@ -1,0 +1,307 @@
+/* 머리: 벤토 배치 (큰 제목 카드 | 숫자 원 + 쓰러 가기 카드) — DESIGN.md 7장 */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 12px;
+  margin-bottom: var(--space-3);
+}
+
+/* ── 큰 제목 카드 ── */
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 300px;
+  padding: var(--space-4) var(--space-3);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: rise 0.7s var(--ease) both;
+}
+
+/* 카드 뒤에서 천천히 떠다니는 메모지 색 물방울 (영상처럼 은은하게 움직임) */
+.main::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(closest-side, var(--note-1), transparent) 10% 20% / 55% 55% no-repeat,
+    radial-gradient(closest-side, var(--note-2), transparent) 80% 30% / 50% 50% no-repeat,
+    radial-gradient(closest-side, var(--note-3), transparent) 40% 85% / 60% 60% no-repeat;
+  opacity: 0.75;
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.main > * {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: var(--text-title);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  word-break: keep-all;
+}
+
+/* 제목 글자가 하나씩 톡톡 떨어짐 */
+.letter {
+  display: inline-block;
+  animation: drop 0.6s var(--ease-bounce) both;
+  animation-delay: calc(var(--i) * 60ms + 0.15s);
+}
+
+.letter:hover {
+  animation: wiggle 0.5s ease;
+  color: var(--accent);
+}
+
+/* 하트가 콩닥콩닥 */
+.heart {
+  display: inline-block;
+  color: var(--accent);
+  animation: drop 0.6s var(--ease-bounce) 0.75s both, beat 1.4s ease-in-out 1.4s infinite;
+}
+
+.lead {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-hand);
+  font-size: var(--text-label);
+  color: var(--ink-soft);
+  animation: rise 0.6s var(--ease) 0.9s both;
+}
+
+/* 오른쪽 위 연필 스티커: 둥실둥실 */
+.sticker {
+  position: absolute !important;
+  top: 18px;
+  right: 22px;
+  font-size: 40px;
+  color: var(--accent);
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── 오른쪽 기둥 ── */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 숫자 원 */
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--space-2);
+  text-align: center;
+  background: var(--peach);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  animation: pop 0.7s var(--ease-bounce) 0.3s both;
+  transition: transform 0.4s var(--ease);
+}
+
+.stat:hover {
+  transform: rotate(-6deg) scale(1.04);
+}
+
+.statInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -10px;
+  animation: swapIn 0.5s var(--ease) both;
+}
+
+.statNum {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: var(--font-hand);
+  font-size: 20px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 47, 42, 0.25);
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.4s;
+}
+
+.dotOn {
+  width: 22px;
+  background: var(--ink);
+}
+
+/* 쓰러 가기 카드: 오른쪽 아래를 바탕색 고리로 파고 화살표 동그라미를 앉힘 */
+.cta {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  padding: 18px 20px;
+  color: #fff;
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: rise 0.7s var(--ease) 0.45s both;
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+
+.cta:hover {
+  transform: translateY(-4px);
+  background: var(--accent-dark);
+}
+
+.ctaText {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  color: #fff;
+  background: var(--ink-dark);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px var(--paper); /* 바탕색 고리 = 파인 귀퉁이 */
+  animation: bob 1.8s ease-in-out infinite;
+  transition: transform 0.4s var(--ease);
+}
+
+.cta:hover .arrow {
+  animation-play-state: paused;
+  transform: scale(1.12);
+}
+
+/* ── 휴대폰: 한 줄로 쌓고, 숫자 원과 쓰러 가기 카드는 나란히 ── */
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .main {
+    min-height: 220px;
+    padding: var(--space-3) var(--space-2);
+  }
+  .side {
+    flex-direction: row;
+  }
+  .stat {
+    width: 48%;
+    flex: none;
+  }
+  .statNum {
+    font-size: 46px;
+  }
+  .statLabel {
+    font-size: 17px;
+  }
+  .dots {
+    bottom: 14px;
+  }
+  .ctaText {
+    font-size: 24px;
+  }
+}
+
+/* ── 움직임 ── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-12deg);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-10deg) translateY(-4px);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes beat {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.3);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px) rotate(10deg);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(8%, -6%) rotate(12deg) scale(1.1);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+}
+
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(5px);
+  }
+}

@@ -1,0 +1,33 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.doodle {
+  position: absolute;
+  color: var(--accent);
+  opacity: 0.22;
+  animation: wander 9s ease-in-out infinite alternate;
+}
+
+@keyframes wander {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate(10px, -18px) rotate(10deg);
+  }
+  100% {
+    transform: translate(-8px, 10px) rotate(-4deg);
+  }
+}
+
+/* 좁은 화면에서는 글을 가리지 않게 더 옅게 */
+@media (max-width: 900px) {
+  .doodle {
+    opacity: 0.12;
+  }
+}

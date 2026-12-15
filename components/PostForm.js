@@ -21,6 +21,7 @@ export default function PostForm({ onSaved }) {
   const [saving, setSaving] = useState(false); // 저장 중이면 버튼 잠금
   // 알림 창: { field: 닫힌 뒤 커서를 옮길 칸 id, lines: 보여 줄 문장들 } 또는 null
   const [popup, setPopup] = useState(null);
+  const [burst, setBurst] = useState(0); // 저장 성공 횟수 → 하트 터짐 다시 그리기
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -70,61 +71,85 @@ export default function PostForm({ onSaved }) {
     setName("");
     setMessage("");
     setSaving(false);
+    setBurst((n) => n + 1); // 하트가 퐁 터짐
     await onSaved(); // 목록 다시 불러오기 (실패하면 목록 쪽에서 안내)
   }
 
+  const used = countChars(message) / MESSAGE_MAX; // 글자 막대 (0~1)
+
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <label className={styles.label} htmlFor="name">이름</label>
-      <input
-        id="name"
-        className={styles.field}
-        placeholder="예) 민지"
-        value={name}
-        onChange={(e) => setName(cutChars(e.target.value, NAME_MAX))}
-      />
+    <section id="write" className={styles.wrapper}>
+      {/* 카드 위에 붙은 이름표: 오른쪽 아래가 둥글게 파여 카드와 이어짐 */}
+      <p className={styles.tab} aria-hidden="true">✎ 한마디 쓰기</p>
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <label className={styles.label} htmlFor="name">이름</label>
+        <input
+          id="name"
+          className={styles.field}
+          placeholder="예) 민지"
+          value={name}
+          onChange={(e) => setName(cutChars(e.target.value, NAME_MAX))}
+        />
 
-      <label className={styles.label} htmlFor="message">한마디</label>
-      <textarea
-        id="message"
-        className={styles.field}
-        rows={3}
-        placeholder="따뜻한 한마디를 적어 주세요"
-        value={message}
-        onChange={(e) => setMessage(cutChars(e.target.value, MESSAGE_MAX))}
-      />
+        <label className={styles.label} htmlFor="message">한마디</label>
+        <textarea
+          id="message"
+          className={styles.field}
+          rows={3}
+          placeholder="따뜻한 한마디를 적어 주세요"
+          value={message}
+          onChange={(e) => setMessage(cutChars(e.target.value, MESSAGE_MAX))}
+        />
+        <div className={styles.meter} aria-hidden="true">
+          <i
+            style={{ width: `${used * 100}%` }}
+            data-level={used >= 0.95 ? "full" : used >= 0.8 ? "near" : undefined}
+          />
+        </div>
 
-      {notice && (
-        <p className={styles.notice} role="alert">
-          {notice}
-        </p>
-      )}
+        {notice && (
+          <p className={styles.notice} role="alert">
+            {notice}
+          </p>
+        )}
 
-      <div className={styles.row}>
-        <span className={styles.count}>
-          {countChars(message)} / {MESSAGE_MAX}
-        </span>
-        <button type="submit" className={styles.button} disabled={saving}>
-          {saving ? "남기는 중…" : "남기기"}
-        </button>
-      </div>
-
-      <NoticeDialog
-        open={popup !== null}
-        title="잠깐만요!"
-        onClose={() => {
-          const id = popup?.field;
-          setPopup(null);
-          if (id) document.getElementById(id)?.focus(); // 고칠 칸으로 커서 이동
-        }}
-      >
-        {popup?.lines.map((line, i) => (
-          <span key={i}>
-            {i > 0 && <br />}
-            {line}
+        <div className={styles.row}>
+          <span className={styles.count}>
+            {countChars(message)} / {MESSAGE_MAX}
           </span>
-        ))}
-      </NoticeDialog>
-    </form>
+          <span className={styles.buttonWrap}>
+            <button type="submit" className={styles.button} disabled={saving}>
+              {saving ? "남기는 중…" : "남기기"}
+            </button>
+            {burst > 0 && (
+              <span key={burst} className={styles.burst} aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                  <i key={i} style={{ "--a": `${i * 45}deg` }}>
+                    ♥
+                  </i>
+                ))}
+              </span>
+            )}
+          </span>
+        </div>
+
+        <NoticeDialog
+          open={popup !== null}
+          title="잠깐만요!"
+          onClose={() => {
+            const id = popup?.field;
+            setPopup(null);
+            if (id) document.getElementById(id)?.focus(); // 고칠 칸으로 커서 이동
+          }}
+        >
+          {popup?.lines.map((line, i) => (
+            <span key={i}>
+              {i > 0 && <br />}
+              {line}
+            </span>
+          ))}
+        </NoticeDialog>
+      </form>
+    </section>
   );
 }

@@ -32,6 +32,13 @@
   --radius-pill: 999px;
   --shadow: 0 2px 0 rgba(59, 47, 42, 0.06), 0 8px 18px rgba(59, 47, 42, 0.1);
   --page-width: 760px;
+
+  /* 5. 꾸미기 더하기 (DESIGN.md 7장) */
+  --radius-card: 24px; /* 큰 카드 */
+  --peach: #f6c7a3; /* 숫자 원 */
+  --ink-dark: #2b211d; /* 화살표 동그라미 */
+  --ease: cubic-bezier(0.35, 0, 0, 1); /* 빠르게 출발, 천천히 멈춤 */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* 살짝 튕김 */
 }
 
 @media (max-width: 600px) {
@@ -52,4 +59,23 @@ body {
   font-family: var(--font-body), sans-serif;
   /* 줄 노트 바탕 */
   background: repeating-linear-gradient(var(--paper) 0 31px, var(--paper-line) 31px 32px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 움직임을 거의 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }

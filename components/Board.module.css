@@ -1,7 +1,7 @@
 .info,
 .error {
   margin: 0;
-  padding: var(--space-4) var(--space-2);
+  padding: var(--space-3) var(--space-2);
   text-align: center;
   font-family: var(--font-hand);
   font-size: var(--text-note);
@@ -9,8 +9,52 @@
 
 .info {
   color: var(--ink-soft);
+  animation: breathe 1.4s ease-in-out infinite;
 }
 
 .error {
   color: var(--danger);
+  animation: shake 0.5s ease;
+}
+
+/* 불러오는 동안 빈 메모지 세 장이 반짝반짝 */
+.skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.ghost {
+  height: 170px;
+  border-radius: 2px;
+  background: linear-gradient(100deg, var(--paper-line) 30%, var(--surface) 50%, var(--paper-line) 70%) 0 0 / 300% 100%;
+  opacity: 0.8;
+  animation: shimmer 1.3s linear infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
 }
