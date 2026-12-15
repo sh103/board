@@ -67,3 +67,11 @@
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--accent-dark);
 }
+
+/* 안내 문구 (빈칸, 저장 실패) */
+.notice {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-hand);
+  font-size: var(--text-label);
+  color: var(--danger);
+}
