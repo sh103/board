@@ -1,0 +1,30 @@
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+/* ── 머리 ── */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: var(--text-title);
+  letter-spacing: -1px;
+}
+
+.heart {
+  color: var(--accent);
+}
+
+.lead {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-hand);
+  font-size: var(--text-label);
+  color: var(--ink-soft);
+}

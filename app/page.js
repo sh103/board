@@ -1,7 +1,14 @@
+import styles from "./page.module.css";
+
 export default function Home() {
   return (
-    <main style={{ fontFamily: "var(--font-hand)", fontSize: "var(--text-title)", textAlign: "center", padding: "var(--space-4)" }}>
-      우리반 한마디 보드
-    </main>
+    <div className={styles.wrap}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>
+          우리반 한마디 보드 <span className={styles.heart}>♥</span>
+        </h1>
+        <p className={styles.lead}>오늘 하고 싶은 말, 한마디 남겨 주세요</p>
+      </header>
+    </div>
   );
 }
