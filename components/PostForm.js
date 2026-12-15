@@ -13,9 +13,11 @@ export default function PostForm({ onSaved }) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState(""); // 화면에 띄울 안내 문구
+  const [saving, setSaving] = useState(false); // 저장 중이면 버튼 잠금
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (saving) return; // 3-4: 두 번 눌림 막기
 
     // 3-1: 비었거나 공백뿐이면 보내지 않는다
     if (!name.trim() || !message.trim()) {
@@ -24,10 +26,21 @@ export default function PostForm({ onSaved }) {
     }
 
     setNotice("");
-    await addPost({ name, message });
+    setSaving(true);
+    try {
+      await addPost({ name, message });
+    } catch (err) {
+      // 3-4: 저장 실패 — 적어 둔 글은 지우지 않는다
+      console.error("저장 실패:", err);
+      setNotice("저장하지 못했어요. 다시 눌러 주세요");
+      setSaving(false);
+      return;
+    }
+
     setName("");
     setMessage("");
-    await onSaved();
+    setSaving(false);
+    await onSaved(); // 목록 다시 불러오기 (실패하면 목록 쪽에서 안내)
   }
 
   return (
@@ -63,7 +76,9 @@ export default function PostForm({ onSaved }) {
         <span className={styles.count}>
           {message.length} / {MESSAGE_MAX}
         </span>
-        <button type="submit" className={styles.button}>남기기</button>
+        <button type="submit" className={styles.button} disabled={saving}>
+          {saving ? "남기는 중…" : "남기기"}
+        </button>
       </div>
     </form>
   );

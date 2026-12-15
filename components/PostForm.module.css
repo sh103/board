@@ -75,3 +75,10 @@
   font-size: var(--text-label);
   color: var(--danger);
 }
+
+/* 저장 중: 버튼 잠금 */
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
