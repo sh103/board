@@ -1,0 +1,94 @@
+/* 메모지 모양 알림 창 (DESIGN.md 색·글꼴 사용) */
+.dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  max-width: min(360px, calc(100vw - 32px));
+  width: 100%;
+}
+
+/* 뒤 배경: 종이색으로 살짝 덮고 흐리게 */
+.dialog::backdrop {
+  background: rgba(59, 47, 42, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.dialog[open] .note {
+  animation: drop 0.22s ease-out;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) rotate(-3deg);
+  }
+}
+
+.note {
+  position: relative;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  text-align: center;
+  color: var(--ink);
+  background: var(--note-2);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.2deg);
+}
+
+/* 위 가운데 테이프 */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--danger);
+}
+
+.body {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-hand);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.button {
+  padding: 8px 28px;
+  font-family: var(--font-hand);
+  font-size: var(--text-note);
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 0 var(--accent-dark);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-dark);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 3px;
+}

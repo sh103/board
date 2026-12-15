@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { addPost } from "@/lib/posts";
+import NoticeDialog from "./NoticeDialog";
 import styles from "./PostForm.module.css";
 
 // 글자 수 제한 (SPEC.md 2장)
@@ -14,6 +15,7 @@ export default function PostForm({ onSaved }) {
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState(""); // 화면에 띄울 안내 문구
   const [saving, setSaving] = useState(false); // 저장 중이면 버튼 잠금
+  const [emptyField, setEmptyField] = useState(null); // 빈 칸 알림 창: 닫힌 뒤 커서를 옮길 칸 id
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -21,10 +23,8 @@ export default function PostForm({ onSaved }) {
 
     // 3-1: 비었거나 공백뿐이면 보내지 않고, 알림 창을 띄운 뒤 빈 칸으로 커서를 옮긴다
     if (!name.trim() || !message.trim()) {
-      const text = "이름과 한마디를 모두 적어 주세요";
-      setNotice(text);
-      window.alert(`${text}.\n빈칸을 채워서 다시 입력해 주세요.`);
-      document.getElementById(name.trim() ? "message" : "name")?.focus();
+      setNotice("이름과 한마디를 모두 적어 주세요");
+      setEmptyField(name.trim() ? "message" : "name");
       return;
     }
 
@@ -83,6 +83,20 @@ export default function PostForm({ onSaved }) {
           {saving ? "남기는 중…" : "남기기"}
         </button>
       </div>
+
+      <NoticeDialog
+        open={emptyField !== null}
+        title="잠깐만요!"
+        onClose={() => {
+          const id = emptyField;
+          setEmptyField(null);
+          document.getElementById(id)?.focus(); // 빈 칸으로 커서 이동
+        }}
+      >
+        이름과 한마디를 모두 적어 주세요.
+        <br />
+        빈칸을 채워서 다시 입력해 주세요.
+      </NoticeDialog>
     </form>
   );
 }
