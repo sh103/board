@@ -55,15 +55,17 @@
 
 .meta {
   display: flex;
+  flex-wrap: wrap; /* 자리가 모자라면 시각이 다음 줄로 */
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--space-1);
+  gap: 2px var(--space-1);
 }
 
 .name {
   font-family: var(--font-hand);
   font-weight: 700;
   font-size: var(--text-name);
+  white-space: nowrap; /* "— 이름" 이 갈라지지 않게 */
 }
 
 .name::before {
