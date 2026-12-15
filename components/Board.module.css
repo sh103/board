@@ -1,0 +1,16 @@
+.info,
+.error {
+  margin: 0;
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: var(--text-note);
+}
+
+.info {
+  color: var(--ink-soft);
+}
+
+.error {
+  color: var(--danger);
+}
