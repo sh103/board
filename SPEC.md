@@ -43,7 +43,7 @@
 ## 3. 계약표
 
 화면은 `supabase-js` 로 Supabase 에 직접 요청한다. 열쇠는 `.env.local` 의
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 에서 읽는다 (값은 어디에도 적지 않음).
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 에서 읽는다 (값은 어디에도 적지 않음).
 
 | 구분 | 하는 일 | supabase-js 호출 | 보내는 것 | 받는 것 | 실패하면 |
 |---|---|---|---|---|---|

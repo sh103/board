@@ -23,7 +23,7 @@ Supabase 없이, 가짜 글 세 개로 첫 화면 모양을 완성한다.
 사용자가 해 줄 것:
 - Supabase 프로젝트 만들기
 - `posts` 표 만들기 + RLS(읽기·쓰기 허용) — 필요하면 SQL 을 같이 준비해 드림
-- `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 넣기
+- `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 넣기
   (값은 대화에 붙여 넣지 말고 파일에만)
 
 준비됐다고 알려 주면 묶음 2를 시작한다.
