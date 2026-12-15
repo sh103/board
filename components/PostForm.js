@@ -15,7 +15,8 @@ export default function PostForm({ onSaved }) {
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState(""); // 화면에 띄울 안내 문구
   const [saving, setSaving] = useState(false); // 저장 중이면 버튼 잠금
-  const [emptyField, setEmptyField] = useState(null); // 빈 칸 알림 창: 닫힌 뒤 커서를 옮길 칸 id
+  // 알림 창: { field: 닫힌 뒤 커서를 옮길 칸 id, lines: 보여 줄 문장들 } 또는 null
+  const [popup, setPopup] = useState(null);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -24,13 +25,22 @@ export default function PostForm({ onSaved }) {
     // 3-1: 비었거나 공백뿐이면 보내지 않고, 알림 창을 띄운 뒤 빈 칸으로 커서를 옮긴다
     if (!name.trim() || !message.trim()) {
       setNotice("이름과 한마디를 모두 적어 주세요");
-      setEmptyField(name.trim() ? "message" : "name");
+      setPopup({
+        field: name.trim() ? "message" : "name",
+        lines: ["이름과 한마디를 모두 적어 주세요.", "빈칸을 채워서 다시 입력해 주세요."],
+      });
       return;
     }
 
-    // 3-5: 글자 수를 넘으면 보내지 않는다 (입력칸 제한을 우회한 경우까지 한 번 더)
-    if (name.trim().length > NAME_MAX || message.trim().length > MESSAGE_MAX) {
-      setNotice(`이름은 ${NAME_MAX}자, 한마디는 ${MESSAGE_MAX}자까지 쓸 수 있어요`);
+    // 3-5: 글자 수를 넘으면 보내지 않고, 넘친 칸을 알려 준다 (입력칸 제한을 우회한 경우까지 한 번 더)
+    const nameTooLong = name.trim().length > NAME_MAX;
+    if (nameTooLong || message.trim().length > MESSAGE_MAX) {
+      const what = nameTooLong ? `이름은 ${NAME_MAX}자` : `한마디는 ${MESSAGE_MAX}자`;
+      setNotice(`${what}까지 쓸 수 있어요`);
+      setPopup({
+        field: nameTooLong ? "name" : "message",
+        lines: [`${what}까지 쓸 수 있어요.`, "조금 줄여서 다시 입력해 주세요."],
+      });
       return;
     }
 
@@ -91,17 +101,20 @@ export default function PostForm({ onSaved }) {
       </div>
 
       <NoticeDialog
-        open={emptyField !== null}
+        open={popup !== null}
         title="잠깐만요!"
         onClose={() => {
-          const id = emptyField;
-          setEmptyField(null);
-          document.getElementById(id)?.focus(); // 빈 칸으로 커서 이동
+          const id = popup?.field;
+          setPopup(null);
+          if (id) document.getElementById(id)?.focus(); // 고칠 칸으로 커서 이동
         }}
       >
-        이름과 한마디를 모두 적어 주세요.
-        <br />
-        빈칸을 채워서 다시 입력해 주세요.
+        {popup?.lines.map((line, i) => (
+          <span key={i}>
+            {i > 0 && <br />}
+            {line}
+          </span>
+        ))}
       </NoticeDialog>
     </form>
   );
