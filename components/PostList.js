@@ -1,10 +1,11 @@
 import { formatTime } from "@/lib/formatTime";
 import styles from "./PostList.module.css";
 
-// 3-5: 빈 줄이 여러 개 이어지면 빈 줄 하나만 남겨 보여 준다 (저장된 글은 그대로).
-// 띄어쓰기·탭만 있는 줄, 윈도우 줄바꿈(\r\n)도 빈 줄로 친다. 값이 없으면(null) 빈 글자로.
+// 3-5: 빈 줄이 2줄 이상(줄바꿈 3번 이상) 이어지면 빈 줄 하나만 남겨 보여 준다 (저장된 글은 그대로).
+// 띄어쓰기·탭·전각 빈칸만 있는 줄도 빈 줄로 친다. 줄바꿈은 \n, \r\n, 옛 맥 방식 \r,
+// 유니코드 줄·문단 나눔(\u2028, \u2029)을 모두 센다. 값이 없으면(null) 빈 글자로.
 function tidy(text) {
-  return (text ?? "").replace(/(?:[ \t]*\r?\n){3,}/g, "\n\n");
+  return (text ?? "").replace(/(?:[ \t\u00a0\u3000]*(?:\r\n|\r|\n|\u2028|\u2029)){3,}/g, "\n\n");
 }
 
 // 최신 글이 맨 위 (created_at 내림차순)

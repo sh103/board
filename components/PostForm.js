@@ -9,6 +9,10 @@ import styles from "./PostForm.module.css";
 const NAME_MAX = 20;
 const MESSAGE_MAX = 200;
 
+// 글자 수는 DB(char_length)와 똑같이 센다: 이모지 같은 글자도 하나 = 1
+const countChars = (text) => [...text].length;
+const cutChars = (text, max) => (countChars(text) > max ? [...text].slice(0, max).join("") : text);
+
 // 저장 → 입력칸 비우기 → 목록 다시 불러오기(onSaved)
 export default function PostForm({ onSaved }) {
   const [name, setName] = useState("");
@@ -33,9 +37,16 @@ export default function PostForm({ onSaved }) {
     }
 
     // 3-5: 글자 수를 넘으면 보내지 않고, 넘친 칸을 알려 준다 (입력칸 제한을 우회한 경우까지 한 번 더)
-    const nameTooLong = name.trim().length > NAME_MAX;
-    if (nameTooLong || message.trim().length > MESSAGE_MAX) {
-      const what = nameTooLong ? `이름은 ${NAME_MAX}자` : `한마디는 ${MESSAGE_MAX}자`;
+    // 두 칸 다 넘치면 둘 다 알려 주고, 커서는 이름 칸으로.
+    const nameTooLong = countChars(name.trim()) > NAME_MAX;
+    const messageTooLong = countChars(message.trim()) > MESSAGE_MAX;
+    if (nameTooLong || messageTooLong) {
+      const what =
+        nameTooLong && messageTooLong
+          ? `이름은 ${NAME_MAX}자, 한마디는 ${MESSAGE_MAX}자`
+          : nameTooLong
+            ? `이름은 ${NAME_MAX}자`
+            : `한마디는 ${MESSAGE_MAX}자`;
       setNotice(`${what}까지 쓸 수 있어요`);
       setPopup({
         field: nameTooLong ? "name" : "message",
@@ -68,10 +79,9 @@ export default function PostForm({ onSaved }) {
       <input
         id="name"
         className={styles.field}
-        maxLength={NAME_MAX}
         placeholder="예) 민지"
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => setName(cutChars(e.target.value, NAME_MAX))}
       />
 
       <label className={styles.label} htmlFor="message">한마디</label>
@@ -79,10 +89,9 @@ export default function PostForm({ onSaved }) {
         id="message"
         className={styles.field}
         rows={3}
-        maxLength={MESSAGE_MAX}
         placeholder="따뜻한 한마디를 적어 주세요"
         value={message}
-        onChange={(e) => setMessage(e.target.value)}
+        onChange={(e) => setMessage(cutChars(e.target.value, MESSAGE_MAX))}
       />
 
       {notice && (
@@ -93,7 +102,7 @@ export default function PostForm({ onSaved }) {
 
       <div className={styles.row}>
         <span className={styles.count}>
-          {message.length} / {MESSAGE_MAX}
+          {countChars(message)} / {MESSAGE_MAX}
         </span>
         <button type="submit" className={styles.button} disabled={saving}>
           {saving ? "남기는 중…" : "남기기"}
