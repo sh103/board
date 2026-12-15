@@ -1,6 +1,4 @@
-import PostForm from "@/components/PostForm";
-import PostList from "@/components/PostList";
-import { fakePosts } from "@/lib/fakePosts";
+import Board from "@/components/Board";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -13,8 +11,7 @@ export default function Home() {
         <p className={styles.lead}>오늘 하고 싶은 말, 한마디 남겨 주세요</p>
       </header>
 
-      <PostForm />
-      <PostList posts={fakePosts} />
+      <Board />
     </div>
   );
 }
