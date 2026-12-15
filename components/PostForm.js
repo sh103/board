@@ -1,19 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import { addPost } from "@/lib/posts";
 import styles from "./PostForm.module.css";
 
 // 글자 수 제한 (SPEC.md 2장)
 const NAME_MAX = 20;
 const MESSAGE_MAX = 200;
 
-// 지금은 모양만. 저장은 묶음 2에서 붙인다.
-export default function PostForm() {
+// 저장 → 입력칸 비우기 → 목록 다시 불러오기(onSaved)
+// 빈 글 막기·실패 안내·두 번 눌림 막기는 묶음 3에서 붙인다.
+export default function PostForm({ onSaved }) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
+  async function handleSubmit(e) {
+    e.preventDefault();
+    await addPost({ name, message });
+    setName("");
+    setMessage("");
+    await onSaved();
+  }
+
   return (
-    <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <label className={styles.label} htmlFor="name">이름</label>
       <input
         id="name"
