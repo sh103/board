@@ -14,3 +14,6 @@ out
 
 # Supabase 도구 임시 파일
 supabase/.temp/
+
+# 값이 빈 열쇠 안내 파일은 올린다
+!.env.example

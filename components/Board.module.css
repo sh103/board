@@ -58,3 +58,12 @@
     transform: translateX(6px);
   }
 }
+
+/* 다시 불러오기만 실패: 목록 위에 작은 안내 (목록은 그대로) */
+.stale {
+  margin: 0 0 var(--space-3);
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: var(--text-label);
+  color: var(--danger);
+}
