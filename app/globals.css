@@ -4,13 +4,14 @@
   --paper: #fbf6ec;
   --paper-line: #efe4cf;
   --surface: #ffffff;
+  --card: #f5e2c2; /* 큰 판(제목 카드, 쓰기 칸): 바탕보다 진한 크라프트 종이색 */
   --ink: #3b2f2a;
-  --ink-soft: #8a7a6e;
+  --ink-soft: #75655a;
   --accent: #e07a5f;
   --accent-dark: #c4623f;
-  --note-1: #fff1b8;
-  --note-2: #ffdccb;
-  --note-3: #dcefd8;
+  --note-1: #ffe17d;
+  --note-2: #ffbfa6;
+  --note-3: #bfe2b2;
   --tape: rgba(255, 255, 255, 0.55);
   --danger: #b5483a;
 
@@ -37,6 +38,9 @@
   --radius-card: 24px; /* 큰 카드 */
   --peach: #f6c7a3; /* 숫자 원 */
   --ink-dark: #2b211d; /* 화살표 동그라미 */
+  --heart: #e5485f; /* 포인트: 하트 (딸기빛 빨강) */
+  --heart-soft: #f59aa8; /* 하트 터짐의 연한 짝 */
+  --pencil: #e9a23b; /* 포인트: 연필 (연필 몸통 노랑) */
   --ease: cubic-bezier(0.35, 0, 0, 1); /* 빠르게 출발, 천천히 멈춤 */
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* 살짝 튕김 */
 }

@@ -80,7 +80,7 @@ export default function PostForm({ onSaved }) {
   return (
     <section id="write" className={styles.wrapper}>
       {/* 카드 위에 붙은 이름표: 오른쪽 아래가 둥글게 파여 카드와 이어짐 */}
-      <p className={styles.tab} aria-hidden="true">✎ 한마디 쓰기</p>
+      <p className={styles.tab} aria-hidden="true"><span className={styles.pencil}>✎</span> 한마디 쓰기</p>
       <form className={styles.form} onSubmit={handleSubmit}>
         <label className={styles.label} htmlFor="name">이름</label>
         <input

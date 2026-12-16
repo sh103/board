@@ -115,7 +115,7 @@
 
 .time {
   font-size: var(--text-small);
-  color: var(--ink-soft);
+  color: rgba(59, 47, 42, 0.72); /* 진해진 메모지 위에서도 잘 읽히게 */
   white-space: nowrap;
 }
 

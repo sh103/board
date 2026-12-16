@@ -13,6 +13,17 @@
   animation: wander 9s ease-in-out infinite alternate;
 }
 
+/* 하트·연필은 포인트색으로 조금 더 또렷하게 */
+.doodle[data-kind="heart"] {
+  color: var(--heart);
+  opacity: 0.35;
+}
+
+.doodle[data-kind="pencil"] {
+  color: var(--pencil);
+  opacity: 0.45;
+}
+
 @keyframes wander {
   0% {
     transform: translate(0, 0) rotate(-8deg);
@@ -29,5 +40,8 @@
 @media (max-width: 900px) {
   .doodle {
     opacity: 0.12;
+  }
+  .doodle[data-kind] {
+    opacity: 0.2;
   }
 }

@@ -18,6 +18,7 @@ export default function Doodles() {
         <span
           key={i}
           className={styles.doodle}
+          data-kind={d.ch === "♥" ? "heart" : d.ch === "✎" ? "pencil" : undefined}
           style={{ left: `${d.x}%`, top: `${d.y}%`, fontSize: d.s, animationDelay: `${d.d}s` }}
         >
           {d.ch}
