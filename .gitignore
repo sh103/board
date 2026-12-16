@@ -17,3 +17,7 @@ supabase/.temp/
 
 # 값이 빈 열쇠 안내 파일은 올린다
 !.env.example
+
+# 검수(테스트) 결과물
+test-results/
+playwright-report/
