@@ -58,10 +58,22 @@
   outline: none;
   resize: vertical;
   transition:
-    border-color 0.3s var(--ease),
-    background 0.3s var(--ease),
-    box-shadow 0.3s var(--ease),
-    translate 0.3s var(--ease);
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    translate 0.2s var(--ease);
+}
+
+/* 한마디 칸은 공책처럼 줄이 그어져 있다 (글과 함께 움직임) */
+textarea.field {
+  line-height: 33px;
+  background-image: repeating-linear-gradient(
+    transparent 0 32px,
+    var(--paper-line) 32px 33px
+  );
+  background-origin: content-box;
+  background-repeat: no-repeat; /* 글 위쪽 여백에는 줄을 긋지 않음 */
+  background-attachment: local;
 }
 
 .field:hover {
@@ -71,7 +83,7 @@
 /* 고르면 살구색 테두리 + 은은한 빛 + 살짝 떠오름 */
 .field:focus {
   border-color: var(--accent);
-  background: var(--surface);
+  background-color: var(--surface);
   box-shadow: 0 0 0 5px rgba(224, 122, 95, 0.15);
   translate: 0 -1px;
 }
@@ -114,6 +126,7 @@
 .count {
   font-size: var(--text-small);
   color: var(--ink-soft);
+  font-variant-numeric: tabular-nums; /* 숫자가 바뀌어도 폭이 흔들리지 않게 */
 }
 
 /* 남기기 버튼: 알약 + 검은 화살표 동그라미 (DESIGN.md 6·7장) */
@@ -136,7 +149,10 @@
   border-radius: var(--radius-pill);
   box-shadow: 0 3px 0 var(--accent-dark);
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s, background 0.3s;
+  transition:
+    transform 0.14s var(--ease),
+    box-shadow 0.14s var(--ease),
+    background-color 0.2s ease;
 }
 
 .button::after {
@@ -151,17 +167,19 @@
   transition: transform 0.4s var(--ease);
 }
 
-.button:hover {
-  transform: translateY(-1px);
-  background: var(--accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-1px);
+    background-color: var(--accent-dark);
+  }
+  .button:hover::after {
+    transform: translateX(3px) rotate(-35deg);
+  }
 }
 
-.button:hover::after {
-  transform: translateX(3px) rotate(-35deg);
-}
-
+/* 누르면 쏙 들어가며 살짝 작아짐 (눌렸다는 느낌) */
 .button:active {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.98);
   box-shadow: 0 1px 0 var(--accent-dark);
 }
 

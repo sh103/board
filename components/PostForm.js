@@ -87,6 +87,8 @@ export default function PostForm({ onSaved }) {
           id="name"
           className={styles.field}
           placeholder="예) 민지"
+          autoComplete="off"
+          spellCheck={false}
           value={name}
           onChange={(e) => setName(cutChars(e.target.value, NAME_MAX))}
         />
@@ -96,7 +98,8 @@ export default function PostForm({ onSaved }) {
           id="message"
           className={styles.field}
           rows={3}
-          placeholder="따뜻한 한마디를 적어 주세요"
+          placeholder="따뜻한 한마디를 적어 주세요…"
+          autoComplete="off"
           value={message}
           onChange={(e) => setMessage(cutChars(e.target.value, MESSAGE_MAX))}
         />

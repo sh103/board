@@ -47,6 +47,19 @@
   line-height: 1.1;
   letter-spacing: -1px;
   word-break: keep-all;
+  text-wrap: balance;
+}
+
+/* 제목 밑에 연필로 쓱 그은 물결선 (왼쪽부터 그려지듯 나타남) */
+.title::after {
+  content: "";
+  display: block;
+  width: min(240px, 62%);
+  height: 14px;
+  margin-top: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M2 9 C 22 2, 38 2, 58 8 S 98 14, 118 7 S 158 1, 178 7 S 218 13, 238 5' fill='none' stroke='%23e9a23b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left center / 240px 14px no-repeat;
+  clip-path: inset(0 100% 0 0);
+  animation: draw 0.7s var(--ease) 1s forwards;
 }
 
 /* 제목 글자가 하나씩 톡톡 떨어짐 */
@@ -56,9 +69,11 @@
   animation-delay: calc(var(--i) * 60ms + 0.15s);
 }
 
-.letter:hover {
-  animation: wiggle 0.5s ease;
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .letter:hover {
+    animation: wiggle 0.5s ease;
+    color: var(--accent);
+  }
 }
 
 /* 하트가 콩닥콩닥 */
@@ -107,11 +122,13 @@
   border-radius: 50%;
   box-shadow: var(--shadow);
   animation: pop 0.7s var(--ease-bounce) 0.3s both;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
-.stat:hover {
-  transform: rotate(-6deg) scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover {
+    transform: rotate(-6deg) scale(1.03);
+  }
 }
 
 .statInner {
@@ -127,6 +144,7 @@
   font-weight: 700;
   font-size: 60px;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .statLabel {
@@ -150,6 +168,12 @@
   background: rgba(59, 47, 42, 0.25);
   cursor: pointer;
   transition: width 0.4s var(--ease), background 0.4s;
+}
+
+.dot:focus-visible,
+.cta:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 3px;
 }
 
 .dotOn {
@@ -289,7 +313,13 @@
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.4) rotate(-20deg);
+    transform: scale(0.85) rotate(-12deg);
+  }
+}
+
+@keyframes draw {
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 

@@ -15,7 +15,7 @@
 }
 
 .dialog[open] .note {
-  animation: drop 0.22s ease-out;
+  animation: drop 0.24s var(--ease);
 }
 
 @keyframes drop {
@@ -76,15 +76,19 @@
   border-radius: var(--radius-pill);
   box-shadow: 0 3px 0 var(--accent-dark);
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.14s var(--ease),
+    box-shadow 0.14s var(--ease);
 }
 
-.button:hover {
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .button:active {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.98);
   box-shadow: 0 1px 0 var(--accent-dark);
 }
 

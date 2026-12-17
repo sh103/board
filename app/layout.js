@@ -21,6 +21,10 @@ export const metadata = {
   description: "우리 반이 한마디씩 남기는 보드",
 };
 
+export const viewport = {
+  themeColor: "#fbf6ec", // 휴대폰 주소창 색 = 바탕 종이색
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ko" className={`${hand.variable} ${body.variable}`}>
